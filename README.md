@@ -5,7 +5,7 @@
 **The companion guide to the NetworkChuck video.**<br>
 Put your own GitHub (Gitea) on a server you control, push your code to it, hand issues to an AI agent (cloud and local), mirror it to GitHub, and lock the whole thing down. Every command, in the order the video runs them (one step moved earlier so you skip an error).
 
-<sub>▶ Watch the video: link coming the day it goes live</sub>
+<sub>▶ Watch the video: <a href="https://youtu.be/jHnQycWHW-s">you need to self-host Github RIGHT NOW!!</a></sub>
 
 <br>
 

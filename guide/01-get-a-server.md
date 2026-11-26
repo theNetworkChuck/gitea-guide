@@ -42,6 +42,8 @@ The first time, SSH asks if you trust the server's fingerprint. Type `yes`. Then
 
 You're in when the prompt ends in `#`.
 
+Home lab: Ubuntu Server logs you in as the user you made during install, not root. Log in as that user, then run `sudo -i` so you're root for the server steps in this guide.
+
 > [!WARNING]
 > Right now your server is on the internet and anyone can try to log in with a root password. We're fixing that in [chapter 7](07-lock-it-down.md). Install first, lock down at the end, but **don't skip the end**.
 

@@ -9,7 +9,7 @@ New to Docker and Docker Compose? You don't need to know them for this, but if y
 
 ## Step 1: Install Docker
 
-These are Docker's own steps for Ubuntu ([docs.docker.com/engine/install/ubuntu](https://docs.docker.com/engine/install/ubuntu/)). First, add Docker's package repository:
+These are adapted from Docker's steps for Ubuntu ([docs.docker.com/engine/install/ubuntu](https://docs.docker.com/engine/install/ubuntu/)); their page has the newest version. First, add Docker's package repository:
 
 ```bash
 apt-get update && apt-get install -y ca-certificates curl
@@ -61,7 +61,7 @@ ACME_EMAIL=you@example.com
 
 - **`DB_PASSWORD`**: the password you just made.
 - **`GITEA_DOMAIN`**: your server's address from [chapter 1](01-get-a-server.md), like `srv1234567.hstgr.cloud`. No `https://`, no slash.
-- **`ACME_EMAIL`**: your email. Let's Encrypt uses it for certificate notices.
+- **`ACME_EMAIL`**: your email. Gitea registers it with Let's Encrypt when it asks for your certificate.
 
 Save and exit nano: **Ctrl+X**, then **Y**, then **Enter**.
 

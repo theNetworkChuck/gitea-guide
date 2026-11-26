@@ -22,7 +22,7 @@ ssh-copy-id root@YOUR-SERVER
 **Windows PowerShell** (there's no `ssh-copy-id`):
 
 ```powershell
-type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@YOUR-SERVER "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@YOUR-SERVER "mkdir -p ~/.ssh && tee -a ~/.ssh/authorized_keys"
 ```
 
 Now log in again. It should **not** ask for a password:
@@ -32,7 +32,9 @@ ssh root@YOUR-SERVER
 ```
 
 > [!CAUTION]
-> If it still asks for a password, stop here and fix the key first. The next step turns passwords off, and without a working key you lock yourself out. (In the video, the first try sent the wrong key. `ssh-copy-id -i ~/.ssh/id_ed25519.pub root@YOUR-SERVER` picks the right one.)
+> If it still asks for a password, stop here and fix the key first. The next step turns passwords off, and without a working key you lock yourself out. Have more than one key? `ssh-copy-id -i ~/.ssh/id_ed25519.pub root@YOUR-SERVER` sends the right one.
+
+Home lab, where you log in as your own user instead of root? Use `ssh-copy-id YOUR-USER@YOUR-SERVER-IP`.
 
 ### Turn off password logins
 
@@ -53,7 +55,7 @@ PermitRootLogin prohibit-password
 Save and exit (**Ctrl+X**, **Y**, **Enter**). What they do: no password logins, no keyboard-interactive logins (another way to type a password), and root can log in **only** with a key.
 
 > [!IMPORTANT]
-> The file name has to start with **`00-`**. SSH uses the first value it finds for each setting, and cloud servers (Hostinger's included) ship a `50-cloud-init.conf` that turns passwords back **on**. `00-` sorts first, so yours wins.
+> The file name has to start with **`00-`**. SSH uses the first value it finds for each setting, and many cloud images ship a `50-cloud-init.conf` that turns passwords back **on**. `00-` sorts first, so yours wins.
 
 Check the file for mistakes, then reload SSH:
 
@@ -101,17 +103,24 @@ Check:
 ufw status
 ```
 
-You should see `22/tcp LIMIT Anywhere`, and `80,443,222/tcp ALLOW Anywhere`.
+You should see `22/tcp LIMIT Anywhere`, and `80,443,222/tcp ALLOW Anywhere`. Then, in a **new** terminal on your computer, `ssh root@YOUR-SERVER` should still log you in.
 
 > [!WARNING]
 > **ufw does not cover ports Docker opens.** Docker writes its own firewall rules and goes around ufw. That's fine here, because 80, 443 and 222 are meant to be public. But any port you publish in a compose file later is open to the whole internet, even if `ufw status` says otherwise. We tested it: a container on port 8099 with no ufw rule was reachable from four countries. Only publish ports you want public. (That's one reason the override file in chapter 2 removes Gitea's port 3000.)
 
-**Have a static IP?** You can lock port 22 to only you. Run this on the server, from the computer you'll always SSH from (`${SSH_CLIENT%% *}` is your IP as the server sees it):
+**Have a static IP?** You can lock port 22 to only you. Run this on the server, from the computer you'll always SSH from. First check what the server sees as your address:
 
 ```bash
-ufw allow from ${SSH_CLIENT%% *} to any port 22 proto tcp
-ufw delete limit 22/tcp
+echo "${SSH_CLIENT%% *}"
 ```
+
+It must print **your public IPv4 address** (four numbers with dots). If it's empty, or has colons in it (that's IPv6, and home IPv6 addresses change), stop here and keep the `limit` rule. If it's right:
+
+```bash
+[ -n "$SSH_CLIENT" ] && ufw allow from ${SSH_CLIENT%% *} to any port 22 proto tcp && ufw delete limit 22/tcp
+```
+
+Before you close this session, open a **new** terminal and `ssh root@YOUR-SERVER`. If it hangs, go back to the old session and run `ufw limit 22/tcp` to undo.
 
 Home lab version: `ufw allow from 192.168.1.0/24 to any port 22 proto tcp` (your home network).
 
@@ -142,12 +151,15 @@ Everything Gitea has lives in your `~/gitea` folder: the database in `postgres/`
 ```bash
 cd ~/gitea
 docker compose exec -T db pg_dump -U gitea gitea > backup-db.sql
-docker compose stop server && tar czf backup-gitea.tgz gitea && docker compose start server
+docker compose stop server; tar czf backup-gitea.tgz gitea; docker compose start server
 ```
 
 Copy those two files off the server. (A Hostinger VPS snapshot also works.) Never lose `gitea/gitea/conf/app.ini`: it holds Gitea's secret key.
 
-To update: back up first, change the version number on the `image: docker.gitea.com/gitea:...` line in `docker-compose.yml` to the newest one on [Gitea's releases page](https://github.com/go-gitea/gitea/releases), then:
+To update: back up first, change the version number on the `image: docker.gitea.com/gitea:...` line in `docker-compose.yml` to the newest one on [Gitea's releases page](https://github.com/go-gitea/gitea/releases), then run the two commands below.
+
+> [!WARNING]
+> Only change the **Gitea** version. Never change the `postgres:18` line on a running install, even if Gitea's docs example moves to a newer Postgres: a new major version of Postgres can't read the old data folder without a dump and restore.
 
 ```bash
 docker compose pull

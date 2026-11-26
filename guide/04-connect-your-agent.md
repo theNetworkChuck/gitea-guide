@@ -10,7 +10,7 @@ The video uses **Claude Code**. Any agent that supports MCP servers works; only 
 When the agent talks to Gitea, you want it to show up as itself, not as you. Its issues, pull requests and comments carry its name, and its token only does what you allow. If something goes sideways, you delete one token, not your own login.
 
 > [!NOTE]
-> The agent works inside **your** project folder and pushes with **your** SSH key, so its commits still carry your name. Everything it does on the Gitea website (pull requests, comments) shows up as the agent.
+> The agent works inside **your** project folder, so its commits use your Git name and email and get pushed with your SSH key. Everything it does on the Gitea website (pull requests, comments) shows up as the agent.
 
 ## Step 1: Make the agent's account
 

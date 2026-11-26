@@ -56,13 +56,13 @@ No cloud AI touched any of that. Just your server and your computer.
 
 ## If it's crawling
 
-The Gitea MCP server gives the agent about 60 tools by default, and a local model reads all of their descriptions on every step. You can give the local agent only the issue and pull request tools by adding `-S issue,pull_request` to the end of the MCP line (re-add it with `claude mcp remove gitea` first):
+The Gitea MCP server gives the agent about 50 tools by default, and a local model reads all of their descriptions on every step. You can give the local agent only the issue and pull request tools by adding `-S issue,pull_request` to the end of the MCP line (re-add it with `claude mcp remove gitea` first):
 
 ```bash
 claude mcp add gitea -e GITEA_HOST=https://YOUR-SERVER -e GITEA_ACCESS_TOKEN=THE-BOTS-TOKEN -- ~/Downloads/gitea-mcp -S issue,pull_request
 ```
 
-In our test, that cut what Gemma had to read on each step from about 58,000 tokens to about 14,000, and the same job finished in 2 minutes 21 seconds.
+In our test (on gitea-mcp 1.11.0), that cut what Gemma had to read on each step from about 58,000 tokens to about 14,000, and the same job finished in 2 minutes 21 seconds.
 
 > [!TIP]
 > Keep the local model's Claude Code plain. In our tests it choked (an error from Ollama) when Claude Code loaded a big pile of extra instructions and plugins, and worked fine with a clean setup.

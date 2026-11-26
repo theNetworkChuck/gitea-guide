@@ -18,6 +18,8 @@ Gitea needs permission to push to your GitHub repo.
 4. Give it a note, pick an expiration, and tick **repo**.
 5. **Generate token** and copy it. GitHub only shows it once.
 
+A classic token with **repo** can change every repo on your GitHub account, and it's stored on your server. If you want it tighter (not in the video, and we didn't test it), GitHub's **fine-grained tokens** can be limited to one repo with **Contents: Read and write**.
+
 The video picks **No expiration**. That's your call: a token that expires is safer, but the mirror stops when it does and you'll have to put in a new one.
 
 ## Step 2: Set up the mirror in Gitea

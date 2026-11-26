@@ -58,7 +58,7 @@ echo -n 'THE-TOKEN-GITEA-SHOWS' | ssh-keygen -Y sign -n gitea -f ~/.ssh/id_ed255
 Paste the whole `-----BEGIN SSH SIGNATURE-----` block it prints back into Gitea and click **Verify**. Gitea also shows Windows PowerShell and CMD versions.
 
 > [!TIP]
-> Gitea's command ends in `/path_to_PrivateKey_or_RelatedPublicKey`. That's a placeholder, not a real path. In the video, the first try failed because of it. Replace it with `~/.ssh/id_ed25519`.
+> Gitea's command ends in `/path_to_PrivateKey_or_RelatedPublicKey`. That's a placeholder, not a real path. In the video, the first try failed because of it. Replace it with `~/.ssh/id_ed25519` (Windows PowerShell: `$env:USERPROFILE\.ssh\id_ed25519`, CMD: `%USERPROFILE%\.ssh\id_ed25519`).
 
 ## Step 4: Check that Gitea knows you
 
@@ -112,7 +112,7 @@ You should see `origin` pointing at your server (and `github` pointing at GitHub
 > [!TIP]
 > Use the **SSH** link, not HTTPS. Once you turn on 2FA in [chapter 7](07-lock-it-down.md), pushing over HTTPS with your password stops working. SSH keeps working.
 
-No GitHub, or a brand new folder? Skip the rename. If the folder isn't a Git repo yet, `git init`, `git add .` and `git commit -m "first commit"` first, then the `git remote add origin` line above.
+No GitHub, or a brand new folder? Skip the rename. If the folder isn't a Git repo yet, `git init -b main`, `git add .` and `git commit -m "first commit"` first, then the `git remote add origin` line above.
 
 ## Step 6: Push
 

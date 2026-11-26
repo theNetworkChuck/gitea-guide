@@ -3,7 +3,7 @@
 # You need to self-host GitHub RIGHT NOW!!
 
 **The companion guide to the NetworkChuck video.**<br>
-Put your own GitHub (Gitea) on a server you control, push your code to it, hand issues to an AI agent (cloud and local), mirror it to GitHub, and lock the whole thing down. Every command, in the order the video runs them.
+Put your own GitHub (Gitea) on a server you control, push your code to it, hand issues to an AI agent (cloud and local), mirror it to GitHub, and lock the whole thing down. Every command, in the order the video runs them (one step moved earlier so you skip an error).
 
 <sub>▶ Watch the video: link coming the day it goes live</sub>
 
@@ -11,7 +11,7 @@ Put your own GitHub (Gitea) on a server you control, push your code to it, hand 
 
 [![Tested on Gitea 28](https://img.shields.io/badge/tested%20on-Gitea%2028-111111?style=for-the-badge)](https://about.gitea.com)
 [![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04%20LTS-111111?style=for-the-badge)](https://ubuntu.com/download/server)
-[![Chapters](https://img.shields.io/badge/chapters-8-111111?style=for-the-badge)](#the-path)
+[![Chapters](https://img.shields.io/badge/chapters-7-111111?style=for-the-badge)](#the-path)
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=for-the-badge)](LICENSE)
 
 </div>
@@ -28,7 +28,7 @@ It's the second half of the [Git video](https://github.com/theNetworkChuck/git-g
 
 ```mermaid
 flowchart LR
-    you["<b>Your computer</b><br/>the git-good folder"]
+    you["<b>Your computer</b><br/>the gitgood folder"]
     gitea[("<b>Gitea</b><br/>on your server<br/>the remote, named origin")]
     agent["<b>Your AI agent</b><br/>Claude Code, cloud or local model"]
     gh[("<b>GitHub</b><br/>a mirror")]

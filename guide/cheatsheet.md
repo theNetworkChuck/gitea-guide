@@ -50,7 +50,7 @@ Every command from the video, in order. Swap in **`YOUR-SERVER`**, **`YOUR-USERN
 | Do this | Command |
 |---------|---------|
 | Copy your key to the server (Mac, Linux) | `ssh-copy-id root@YOUR-SERVER` |
-| Copy your key to the server (Windows PowerShell) | `type $env:USERPROFILE\.ssh\id_ed25519.pub \| ssh root@YOUR-SERVER "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"` |
+| Copy your key to the server (Windows PowerShell) | `type $env:USERPROFILE\.ssh\id_ed25519.pub \| ssh root@YOUR-SERVER "mkdir -p ~/.ssh && tee -a ~/.ssh/authorized_keys"` |
 | Lockdown file | `nano /etc/ssh/sshd_config.d/00-lockdown.conf` with `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitRootLogin prohibit-password` |
 | Check and apply | `sshd -t && systemctl reload ssh` |
 | Prove passwords are off | `ssh -o PubkeyAuthentication=no root@YOUR-SERVER` |
@@ -59,5 +59,5 @@ Every command from the video, in order. Swap in **`YOUR-SERVER`**, **`YOUR-USERN
 | Turn on the firewall | `ufw enable` |
 | Check it | `ufw status` |
 | Back up the database | `docker compose exec -T db pg_dump -U gitea gitea > backup-db.sql` |
-| Back up repos and settings | `docker compose stop server && tar czf backup-gitea.tgz gitea && docker compose start server` |
+| Back up repos and settings | `docker compose stop server; tar czf backup-gitea.tgz gitea; docker compose start server` |
 | Update (after changing the version) | `docker compose pull && docker compose up -d` |

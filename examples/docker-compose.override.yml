@@ -1,0 +1,22 @@
+services:
+  server:
+    environment:
+      - GITEA__database__PASSWD=${DB_PASSWORD}
+      - GITEA__server__DOMAIN=${GITEA_DOMAIN}
+      - GITEA__server__ROOT_URL=https://${GITEA_DOMAIN}/
+      - GITEA__server__PROTOCOL=https
+      - GITEA__server__ENABLE_ACME=true
+      - GITEA__server__ACME_ACCEPTTOS=true
+      - GITEA__server__ACME_DIRECTORY=/data/gitea/https
+      - GITEA__server__ACME_EMAIL=${ACME_EMAIL}
+      - GITEA__server__REDIRECT_OTHER_PORT=true
+      - GITEA__server__PORT_TO_REDIRECT=3080
+      - GITEA__server__SSH_DOMAIN=${GITEA_DOMAIN}
+      - GITEA__server__SSH_PORT=222
+    ports: !override
+      - "443:3000"
+      - "80:3080"
+      - "222:22"
+  db:
+    environment:
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
